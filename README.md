@@ -56,12 +56,13 @@ sur la démo.
 
 ## Lancer en local
 
-1. Créer un projet Firebase (offre Spark), activer Firestore et Authentication
-   (email / mot de passe), puis créer un utilisateur pour le personnel.
+1. Créer un projet Firebase (offre Spark), activer Firestore, renseigner le
+   projet dans `.firebaserc`, puis activer Authentication (email / mot de
+   passe) avec `firebase deploy --only auth` et créer un utilisateur pour le
+   personnel.
 2. Copier `.env.example` en `.env.local` et remplir les valeurs du projet
    Firebase.
-3. Publier les règles de sécurité : copier le contenu de `firestore.rules`
-   dans Firestore > Règles.
+3. Déployer les règles de sécurité : `firebase deploy --only firestore:rules`.
 4. Lancer l'application :
 
 ```bash
@@ -82,7 +83,18 @@ npm run build
 
 ## Démo
 
-Lien : _à ajouter après le déploiement Vercel_
+Lien : https://cardamome-bistrot.web.app
+
+Le tableau de bord est sur https://cardamome-bistrot.web.app/admin. Le compte
+de démonstration est fourni séparément (il n'est pas écrit dans le dépôt).
+
+Le site est hébergé sur Firebase Hosting (export statique de Next.js, voir
+`next.config.ts` et `firebase.json`). Pour redéployer :
+
+```bash
+npm run build
+firebase deploy
+```
 
 Capture du menu : _à ajouter_
 
