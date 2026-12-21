@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /orders/{orderId} {
+      // Le client peut créer une commande, mais seulement avec un contenu valide
+      // et le statut de départ. Il ne peut jamais lire les commandes.
+      allow create: if request.resource.data.keys().hasOnly(
+          ['customerName', 'phone', 'items', 'total', 'status', 'createdAt']
+        )
+        && request.resource.data.customerName is string
+        && request.resource.data.customerName.size() >= 2
+        && request.resource.data.customerName.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 10
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 50
+        && request.resource.data.total is number
+        && request.resource.data.total > 0
+        && request.resource.data.status == 'en attente'
+        && request.resource.data.createdAt == request.time;
+
+      // Seul le personnel connecté (Firebase Auth) lit et met à jour les commandes.
+      // On ne peut pas supprimer une commande depuis l'application.
+      allow read, update: if request.auth != null;
+    }
+  }
+}

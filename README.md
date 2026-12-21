@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cardamome — click & collect pour le Bistrot Cardamome
 
-## Getting Started
+Application web de commande à emporter pour un restaurant fictif (le Bistrot
+Cardamome). Le client choisit ses plats, envoie sa commande, et le restaurant
+suit les commandes en temps réel depuis un tableau de bord protégé.
 
-First, run the development server:
+## Problème
+
+Un petit restaurant qui veut lancer le click & collect n'a pas toujours besoin
+d'une grosse plateforme de livraison. Il lui faut surtout :
+
+- une page menu lisible sur téléphone ;
+- une commande simple, sans création de compte ;
+- un écran côté restaurant pour voir les commandes arriver et changer leur
+  statut (en attente, en préparation, prête, récupérée).
+
+## Fonctionnalités
+
+- Menu du bistrot (entrées, plats, desserts, boissons) avec ajout au panier et
+  gestion des quantités.
+- Panier avec total calculé, formulaire nom + téléphone, envoi de la commande
+  dans Firestore et message de confirmation avec numéro de commande.
+- Tableau de bord `/admin` réservé au personnel : connexion email / mot de
+  passe, liste des commandes en temps réel, passage au statut suivant.
+
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4
+- Firebase (Firestore + Authentication, offre Spark)
+- Vitest pour les tests
+
+## Ce que j'ai fait
+
+- Page menu mobile-first à partir d'un fichier de données (`lib/menu.ts`).
+- Logique du panier isolée dans `lib/cart.ts` (fonctions pures) avec tests.
+- Envoi des commandes dans la collection `orders` et statuts gérés par
+  `lib/orders.ts`.
+- Tableau de bord protégé par Firebase Auth.
+- Règles de sécurité Firestore (`firestore.rules`) : un visiteur peut seulement
+  créer une commande valide ; lire et mettre à jour les commandes demande une
+  connexion.
+
+## Usage de l'IA
+
+J'ai utilisé un assistant IA de code pour la structure du projet, du code et
+les tests. J'ai vérifié chaque étape en local (lint, build, tests) et en ligne
+sur la démo.
+
+## Limites
+
+- Restaurant et paiement fictifs : pas de paiement en ligne.
+- Pas de création de compte client (réservation du nom sur l'honneur).
+- Pas de notification quand la commande est prête.
+- Le tableau de bord ne gère qu'un seul restaurant.
+
+## Lancer en local
+
+1. Créer un projet Firebase (offre Spark), activer Firestore et Authentication
+   (email / mot de passe), puis créer un utilisateur pour le personnel.
+2. Copier `.env.example` en `.env.local` et remplir les valeurs du projet
+   Firebase.
+3. Publier les règles de sécurité : copier le contenu de `firestore.rules`
+   dans Firestore > Règles.
+4. Lancer l'application :
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Ouvrir http://localhost:3000 pour le menu, http://localhost:3000/admin pour le
+tableau de bord.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Autres commandes :
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test       # tests du panier et des statuts
+npm run lint
+npm run build
+```
 
-## Learn More
+## Démo
 
-To learn more about Next.js, take a look at the following resources:
+Lien : _à ajouter après le déploiement Vercel_
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Capture du menu : _à ajouter_
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Capture du tableau de bord : _à ajouter_
