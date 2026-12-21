@@ -96,6 +96,10 @@ npm run build
 firebase deploy
 ```
 
-Capture du menu : _à ajouter_
+## Captures
 
-Capture du tableau de bord : _à ajouter_
+| Menu | Tableau de bord |
+| --- | --- |
+| ![Menu](docs/cardamome-menu.png) | ![Tableau de bord](docs/cardamome-admin.png) |
+
+Captures prises sur la démo en ligne, en largeur ordinateur (1280 px).
